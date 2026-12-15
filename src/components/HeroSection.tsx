@@ -1,20 +1,16 @@
 import { useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { IMAGES, Language, UI_COPY } from '../data/restaurantData';
+import { IMAGES, SITE_COPY } from '../data/restaurantData';
+import { HawanaCrest } from './HawanaCrest';
+import { PageRoute } from './Header';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
-  lang: Language;
-  onToggleLang: () => void;
-  onReserveClick: () => void;
+  onNavigate: (route: PageRoute) => void;
 }
 
-export function HeroSection({
-  lang,
-  onToggleLang,
-  onReserveClick,
-}: HeroSectionProps) {
+export function HeroSection({ onNavigate }: HeroSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -22,137 +18,142 @@ export function HeroSection({
   });
 
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.15]);
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.7], ['0px', '40px']);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 0.72], ['0px', '36px']);
 
-  const t = UI_COPY[lang].hero;
+  const t = SITE_COPY.hero;
 
   return (
     <section
       id="top"
       ref={containerRef}
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#070907] px-6 pt-20 pb-12 text-center"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#060706] px-6 pt-24 pb-16 text-center"
     >
-      {/* Fullscreen Slow Ken-Burns + Scroll Parallax Backdrop */}
+      {/* Parallax Backdrop */}
       <motion.div
         style={{ scale: bgScale, y: bgY }}
         className="absolute inset-0 will-change-transform"
       >
         <motion.div
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
           className="h-full w-full"
         >
           <ResilientImage
             src={IMAGES.hero}
-            alt={t.title}
-            className="h-full w-full object-cover object-center"
-            fallbackTitle={t.title}
+            alt="Hawana Restaurant luxury dining room"
+            className="h-full w-full object-cover object-center opacity-60"
+            fallbackTitle="HAWANA"
           />
         </motion.div>
       </motion.div>
 
-      {/* Atmospheric Jungle Vignette & Contrast Scrim */}
+      {/* Pure Obsidian Black Contrast Scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(7,9,7,0.42)_0%,rgba(7,9,7,0.88)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,7,6,0.58)_0%,rgba(6,7,6,0.95)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070907]/70 via-transparent to-[#070907]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060706]/85 via-transparent to-[#060706]"
       />
 
-      {/* Centered Editorial Hero */}
+      {/* Centered Editorial Content */}
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
         className="relative z-10 mx-auto flex max-w-4xl flex-col items-center"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
+        {/* Subtle Moving Solar Glow Behind Crest */}
+        <motion.div
+          animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.3, 0.55, 0.3] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 h-60 w-60 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(223,190,123,0.28) 0%, rgba(198,162,83,0.08) 52%, transparent 75%)',
+          }}
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs sm:text-sm tracking-[0.2em] text-[#E2C27D]"
+          transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <HawanaCrest />
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#DFBE7B]"
         >
           {t.kicker}
         </motion.p>
 
-        <h1 className="mt-5 overflow-hidden font-display text-7xl sm:text-8xl lg:text-9xl font-normal leading-none text-[#F4EFE6]">
+        <h1
+          className="mt-4 font-display font-normal leading-[1.08] text-[#F5E4AE]"
+          style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', textWrap: 'balance' }}
+        >
           <motion.span
-            initial={{ y: '100%', opacity: 0 }}
-            animate={{ y: '0%', opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="block pb-2"
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="block"
           >
-            {t.title}
+            {t.headline}
           </motion.span>
         </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl italic font-normal text-[#E2C27D]"
-          style={{ textWrap: 'balance' }}
+          transition={{ duration: 0.8, delay: 0.58, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#EBDAA7]"
         >
-          {t.subtitle}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#F4EFE6]/80"
-        >
-          {t.desc}
+          {t.subcopy}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-4"
         >
-          <a
-            href="#essences"
-            className="bg-[#C99E4C] px-8 py-3.5 text-sm font-medium text-[#070907] hover:bg-[#E2C27D] transition-colors duration-200 whitespace-nowrap shrink-0"
-          >
-            {t.ctaPrimary}
-          </a>
           <button
             type="button"
-            onClick={onReserveClick}
-            className="border border-white/25 bg-[#070907]/45 backdrop-blur-sm px-7 py-3.5 text-sm text-[#F4EFE6] hover:border-[#C99E4C] hover:text-[#E2C27D] transition-colors duration-200 whitespace-nowrap shrink-0"
+            onClick={() => onNavigate('reservations')}
+            className="bg-[#DFBE7B] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#060706] hover:bg-[#F5E4AE] transition-colors duration-200 whitespace-nowrap shrink-0"
           >
-            {t.ctaSecondary}
+            {t.primaryCta}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('menu')}
+            className="border border-[#DFBE7B]/50 bg-[#060706]/65 backdrop-blur-sm px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#E6CA7D] hover:border-[#DFBE7B] hover:text-[#F5E4AE] transition-colors duration-200 whitespace-nowrap shrink-0"
+          >
+            {t.secondaryCta}
           </button>
         </motion.div>
       </motion.div>
 
-      {/* Bottom Atmospheric Controls: Scroll Cue + Language Switcher */}
-      <div className="absolute inset-x-0 bottom-7 z-10 mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10 text-xs text-[#9D998E]">
-        <a
-          href="#manifesto"
-          className="inline-flex items-center gap-2 hover:text-[#E2C27D] transition-colors"
+      {/* Scroll Cue */}
+      <a
+        href="#about-us"
+        className="absolute bottom-6 z-10 inline-flex items-center gap-2 text-xs tracking-widest text-[#DFBE7B] hover:text-[#F5E4AE] transition-colors"
+      >
+        <motion.span
+          animate={{ y: [0, 4, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <motion.span
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ArrowDown className="h-3.5 w-3.5 text-[#C99E4C]" />
-          </motion.span>
-          <span>{t.scrollHint}</span>
-        </a>
-
-        <button
-          type="button"
-          onClick={onToggleLang}
-          className="tracking-wider text-[#E2C27D] hover:text-[#F4EFE6] transition-colors"
-        >
-          {lang === 'ar' ? 'English' : 'العربية'}
-        </button>
-      </div>
+          <ArrowDown className="h-3.5 w-3.5" />
+        </motion.span>
+        <span>Scroll to discover</span>
+      </a>
     </section>
   );
 }

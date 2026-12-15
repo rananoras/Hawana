@@ -1,6 +1,6 @@
 {
-  "name": "هوانا — مطعم وتجربة تذوّق نباتية",
-  "description": "مطعم هوانا — تجربة طعام ليلية فاخرة مستوحاة من غموض الغابة ودفء الموقد والمذاقات النباتية المقطّرة.",
+  "name": "Hawana — Turkish, Lebanese & Worldwide Luxury Dining",
+  "description": "Where Worldwide Cuisine Meets Luxury Dining. Levantine and international dining in Saudi Arabia presenting a masterclass in culinary refinement.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -5,99 +5,103 @@
 
 import { useEffect, useState } from 'react';
 import { motion, MotionConfig, useScroll } from 'motion/react';
-import { ConciergeSection } from './components/ConciergeSection';
-import { EssencesShowcase } from './components/EssencesShowcase';
+import { AboutPage } from './components/AboutPage';
+import { ContactUsPage } from './components/ContactUsPage';
 import { Footer } from './components/Footer';
-import { HawanaIconSection } from './components/HawanaIconSection';
-import { Header } from './components/Header';
+import { GoldenDivider } from './components/GoldenDivider';
+import { Header, PageRoute } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { HomeNarrativeSections } from './components/HomeNarrativeSections';
 import { IntroCurtain } from './components/IntroCurtain';
-import { ManifestoSection } from './components/ManifestoSection';
-import { ReservationModal } from './components/ReservationModal';
-import { SpacesSection } from './components/SpacesSection';
-import { Language } from './data/restaurantData';
+import { InvitationPage } from './components/InvitationPage';
+import { MenuPage } from './components/MenuPage';
+import { ReservationsPage } from './components/ReservationsPage';
+import { SolarAura } from './components/SolarAura';
+
+function resolveRouteFromLocation(): PageRoute {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '/about') return 'about';
+  if (path === '/menu') return 'menu';
+  if (path === '/contact') return 'contact';
+  if (path === '/reservations') return 'reservations';
+  if (path === '/invitation-hawana' || window.location.hash === '#/invitation-hawana') {
+    return 'invitation-hawana';
+  }
+  return 'home';
+}
 
 export default function App() {
-  const [lang, setLang] = useState<Language>('ar');
-  const [reservationOpen, setReservationOpen] = useState(false);
+  const [route, setRoute] = useState<PageRoute>(resolveRouteFromLocation);
   const [reservationNote, setReservationNote] = useState('');
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  }, [lang]);
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+  }, []);
 
-  const handleToggleLang = () => {
-    setLang((prev) => (prev === 'ar' ? 'en' : 'ar'));
-  };
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(resolveRouteFromLocation());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
-  const openReservationWithNote = (note = '') => {
-    setReservationNote(note);
-    setReservationOpen(true);
+  const navigateTo = (target: PageRoute, note = '') => {
+    const targetPath = target === 'home' ? '/' : `/${target}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    if (note) setReservationNote(note);
+    setRoute(target);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="min-h-screen bg-[#070907] text-[#F4EFE6]"
-      >
-        {/* Top Scroll Progress Hairline */}
-        <motion.div
-          style={{ scaleX: scrollYProgress }}
-          className="fixed top-0 inset-x-0 z-50 h-[2px] origin-right ltr:origin-left bg-[#C99E4C] pointer-events-none"
-        />
+      <div dir="ltr" className="relative min-h-screen bg-[#060706] text-[#E6CA7D]">
+        <SolarAura />
 
-        <IntroCurtain />
+        {route === 'invitation-hawana' ? (
+          <InvitationPage onNavigateHome={() => navigateTo('home')} />
+        ) : (
+          <>
+            <motion.div
+              style={{ scaleX: scrollYProgress }}
+              className="fixed top-0 inset-x-0 z-50 h-[2px] origin-left bg-[#DFBE7B] pointer-events-none"
+            />
 
-        <Header
-          lang={lang}
-          onReserveClick={() => openReservationWithNote('')}
-        />
+            <IntroCurtain />
 
-        <main>
-          <HeroSection
-            lang={lang}
-            onToggleLang={handleToggleLang}
-            onReserveClick={() => openReservationWithNote('')}
-          />
+            <Header currentRoute={route} onNavigate={(r) => navigateTo(r)} />
 
-          <ManifestoSection lang={lang} />
+            <main>
+              {route === 'home' && (
+                <>
+                  <HeroSection onNavigate={(r) => navigateTo(r)} />
+                  <HomeNarrativeSections onNavigate={navigateTo} />
+                </>
+              )}
 
-          <EssencesShowcase
-            lang={lang}
-            onReserveEssence={(title) => openReservationWithNote(title)}
-          />
+              {route === 'about' && <AboutPage onNavigate={(r) => navigateTo(r)} />}
 
-          <SpacesSection
-            lang={lang}
-            onBookSpace={(spaceName) => openReservationWithNote(spaceName)}
-          />
+              {route === 'menu' && <MenuPage onNavigate={navigateTo} />}
 
-          <HawanaIconSection
-            lang={lang}
-            onReserveIcon={(note) => openReservationWithNote(note)}
-          />
+              {route === 'contact' && <ContactUsPage onNavigate={(r) => navigateTo(r)} />}
 
-          <ConciergeSection
-            lang={lang}
-            onBookPairing={(note) => openReservationWithNote(note)}
-          />
-        </main>
+              {route === 'reservations' && (
+                <ReservationsPage
+                  initialNote={reservationNote}
+                  onNavigate={(r) => navigateTo(r)}
+                />
+              )}
+            </main>
 
-        <Footer
-          lang={lang}
-          onToggleLang={handleToggleLang}
-          onReserveClick={() => openReservationWithNote('')}
-        />
-
-        <ReservationModal
-          isOpen={reservationOpen}
-          lang={lang}
-          initialNote={reservationNote}
-          onClose={() => setReservationOpen(false)}
-        />
+            <GoldenDivider surface="black" />
+            <Footer onNavigate={(r) => navigateTo(r)} />
+          </>
+        )}
       </div>
     </MotionConfig>
   );
