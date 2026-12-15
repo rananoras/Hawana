@@ -1,0 +1,6 @@
+{
+  "name": "هوانا — مطعم وتجربة تذوّق نباتية",
+  "description": "مطعم هوانا — تجربة طعام ليلية فاخرة مستوحاة من غموض الغابة ودفء الموقد والمذاقات النباتية المقطّرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
