@@ -3,25 +3,26 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-hawana-black: #060706;
-  --color-hawana-surface: #0D0E0B;
-  --color-hawana-gold: #DFBE7B;
-  --color-hawana-gold-bright: #F0D999;
-  --color-hawana-gold-muted: #B69856;
+  --color-vf-black: #050605;
+  --color-vf-charcoal: #0B0D0B;
+  --color-vf-forest: #121611;
+  --color-vf-sage: #6D7B47;
+  --color-vf-sage-light: #93A464;
+  --color-vf-gold: #C6A253;
 }
 
 @layer base {
   html {
-    background-color: #060706;
-    color: #E6CA7D;
+    background-color: #050605;
+    color: #FFFFFF;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #060706;
-    color: #E6CA7D;
+    background-color: #050605;
+    color: #FFFFFF;
   }
 
   h1, h2, h3, .font-display {
@@ -38,15 +39,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #060706;
+  background: #050605;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(223, 190, 123, 0.45);
+  background: rgba(109, 123, 71, 0.55);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(223, 190, 123, 0.8);
+  background: rgba(109, 123, 71, 0.85);
 }
 
 @media (prefers-reduced-motion: reduce) {
